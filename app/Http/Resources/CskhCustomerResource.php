@@ -141,6 +141,7 @@ class CskhCustomerResource extends JsonResource
             'customerRequest' => $booking->customer_request,
             'consultantAdvice' => $booking->consultant_advice,
             'workingNote' => $booking->working_note,
+            'menuItems' => $booking->menu_items ?? [],
             'cskh' => [
                 'sentConfirmation' => (bool) $booking->cskhActions?->sent_confirmation,
                 'sentMenuInfo' => (bool) $booking->cskhActions?->sent_menu_info,

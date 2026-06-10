@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Api\AuthController;
 use App\Http\Controllers\Api\CustomerController;
 use App\Http\Controllers\Api\EmailCampaignController;
 use App\Http\Controllers\Api\InsightController;
@@ -18,6 +19,10 @@ use Illuminate\Support\Facades\Route;
 */
 
 Route::prefix('v1')->group(function () {
+    Route::post('/register', [AuthController::class, 'register']);
+    Route::post('/login', [AuthController::class, 'login']);
+    Route::post('/logout', [AuthController::class, 'logout']);
+    
     Route::get('/customers', [CustomerController::class, 'index']);
     Route::post('/customers', [CustomerController::class, 'store']);
     Route::get('/customers/{customer}/insights', [InsightController::class, 'index']);
@@ -26,6 +31,7 @@ Route::prefix('v1')->group(function () {
     Route::patch('/customers/{customer}/tier', [CustomerController::class, 'updateTier']);
     Route::get('/customers/{customer}', [CustomerController::class, 'show']);
     Route::put('/customers/{customer}', [CustomerController::class, 'update']);
+    Route::post('/customers/{customer}/bookings', [CustomerController::class, 'storeBooking']);
     Route::delete('/customers/{customer}', [CustomerController::class, 'destroy']);
 
     Route::get('/insight-sources', [InsightController::class, 'sources']);

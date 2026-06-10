@@ -21,6 +21,7 @@ class Booking extends Model
         'consultant_advice',
         'working_note',
         'status',
+        'menu_items',
     ];
 
     protected $casts = [
@@ -29,6 +30,7 @@ class Booking extends Model
         'booking_date' => 'date',
         'guests' => 'integer',
         'amount' => 'decimal:2',
+        'menu_items' => 'array',
     ];
 
     public function customer()
