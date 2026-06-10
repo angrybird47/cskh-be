@@ -1,0 +1,783 @@
+{
+  "info": {
+    "_postman_id": "d94f7107-c773-4f83-a912-0d0a0bf4a001",
+    "name": "My CSKH - 4 Figma Screens API",
+    "description": "Postman collection for the 4 My CSKH Figma screens. No auth required.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://datn-core.keng:6789",
+      "type": "string"
+    },
+    {
+      "key": "api_prefix",
+      "value": "/api/v1",
+      "type": "string"
+    },
+    {
+      "key": "customer_id",
+      "value": "1",
+      "type": "string"
+    },
+    {
+      "key": "insight_id",
+      "value": "1",
+      "type": "string"
+    },
+    {
+      "key": "created_customer_id",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "created_insight_id",
+      "value": "",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "Man 1 - Danh sach khach hang",
+      "item": [
+        {
+          "name": "Load danh sach khach hang",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}{{api_prefix}}/customers?per_page=10&page=1",
+              "host": [
+                "{{base_url}}{{api_prefix}}"
+              ],
+              "path": [
+                "customers"
+              ],
+              "query": [
+                {
+                  "key": "per_page",
+                  "value": "10"
+                },
+                {
+                  "key": "page",
+                  "value": "1"
+                }
+              ]
+            },
+            "description": "Lay bang danh sach khach hang: STT, ten, phone, tier, moi quan he, process, outcome, credit, AOV, tan suat, lan dat cuoi."
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 200', function () { pm.response.to.have.status(200); });",
+                  "const json = pm.response.json();",
+                  "pm.test('Has customers data', function () { pm.expect(json.data).to.be.an('array'); });",
+                  "if (json.data && json.data.length) { pm.environment.set('customer_id', json.data[0].id); }"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Search theo ten hoac so dien thoai",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}{{api_prefix}}/customers?search=Nguyen&per_page=10&page=1",
+              "host": [
+                "{{base_url}}{{api_prefix}}"
+              ],
+              "path": [
+                "customers"
+              ],
+              "query": [
+                {
+                  "key": "search",
+                  "value": "Nguyen",
+                  "description": "Tim theo ten hoac prefix so dien thoai"
+                },
+                {
+                  "key": "per_page",
+                  "value": "10"
+                },
+                {
+                  "key": "page",
+                  "value": "1"
+                }
+              ]
+            },
+            "description": "Dung cho o tim kiem tren man danh sach."
+          },
+          "response": []
+        },
+        {
+          "name": "Filter Tat ca Tier",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}{{api_prefix}}/customers?tier=diamond&per_page=10&page=1",
+              "host": [
+                "{{base_url}}{{api_prefix}}"
+              ],
+              "path": [
+                "customers"
+              ],
+              "query": [
+                {
+                  "key": "tier",
+                  "value": "diamond",
+                  "description": "silver | gold | platinum | diamond"
+                },
+                {
+                  "key": "per_page",
+                  "value": "10"
+                },
+                {
+                  "key": "page",
+                  "value": "1"
+                }
+              ]
+            },
+            "description": "Dung cho dropdown Tat ca Tier."
+          },
+          "response": []
+        },
+        {
+          "name": "Filter Tat ca Tuong tac",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}{{api_prefix}}/customers?relationship_stage=6&per_page=10&page=1",
+              "host": [
+                "{{base_url}}{{api_prefix}}"
+              ],
+              "path": [
+                "customers"
+              ],
+              "query": [
+                {
+                  "key": "relationship_stage",
+                  "value": "6",
+                  "description": "1-6"
+                },
+                {
+                  "key": "per_page",
+                  "value": "10"
+                },
+                {
+                  "key": "page",
+                  "value": "1"
+                }
+              ]
+            },
+            "description": "Dung cho dropdown Tat ca Tuong tac."
+          },
+          "response": []
+        },
+        {
+          "name": "Filter Tat ca Diem cham - Process",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}{{api_prefix}}/customers?touchpoint=insight_update&per_page=10&page=1",
+              "host": [
+                "{{base_url}}{{api_prefix}}"
+              ],
+              "path": [
+                "customers"
+              ],
+              "query": [
+                {
+                  "key": "touchpoint",
+                  "value": "insight_update",
+                  "description": "confirmation | personalization | experience_check | nurturing | insight_update"
+                },
+                {
+                  "key": "per_page",
+                  "value": "10"
+                },
+                {
+                  "key": "page",
+                  "value": "1"
+                }
+              ]
+            },
+            "description": "Loc khach co count process tuong ung > 0."
+          },
+          "response": []
+        },
+        {
+          "name": "Filter Tat ca Diem cham - Outcome",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}{{api_prefix}}/customers?touchpoint=rebooking&per_page=10&page=1",
+              "host": [
+                "{{base_url}}{{api_prefix}}"
+              ],
+              "path": [
+                "customers"
+              ],
+              "query": [
+                {
+                  "key": "touchpoint",
+                  "value": "rebooking",
+                  "description": "chat_response | rebooking | positive_feedback | proactive_contact | return_usage | referral"
+                },
+                {
+                  "key": "per_page",
+                  "value": "10"
+                },
+                {
+                  "key": "page",
+                  "value": "1"
+                }
+              ]
+            },
+            "description": "Loc khach co count outcome tuong ung > 0."
+          },
+          "response": []
+        },
+        {
+          "name": "Full query filters",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}{{api_prefix}}/customers?search=Nguyen&tier=diamond&relationship_stage=6&touchpoint=insight_update&page=1&per_page=10",
+              "host": [
+                "{{base_url}}{{api_prefix}}"
+              ],
+              "path": [
+                "customers"
+              ],
+              "query": [
+                {
+                  "key": "search",
+                  "value": "Nguyen"
+                },
+                {
+                  "key": "tier",
+                  "value": "diamond"
+                },
+                {
+                  "key": "relationship_stage",
+                  "value": "6"
+                },
+                {
+                  "key": "touchpoint",
+                  "value": "insight_update"
+                },
+                {
+                  "key": "page",
+                  "value": "1"
+                },
+                {
+                  "key": "per_page",
+                  "value": "10"
+                }
+              ]
+            },
+            "description": "Request mau gom day du query filter cua man danh sach."
+          },
+          "response": []
+        },
+        {
+          "name": "Cap nhat Process - CSKH va Outcome - Khach hang",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"process\": {\n    \"confirmationCount\": 28,\n    \"personalizationCount\": 24,\n    \"experienceCheckCount\": 22,\n    \"nurturingCount\": 18\n  },\n  \"outcome\": {\n    \"chatResponseCount\": 26,\n    \"rebookingCount\": 28,\n    \"positiveFeedbackCount\": 25,\n    \"proactiveContactCount\": 12,\n    \"returnUsageCount\": 27,\n    \"referralCount\": 8,\n    \"lastReferral\": \"2026-03-29 11:00:00\"\n  }\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}{{api_prefix}}/customers/{{customer_id}}/process-outcome",
+              "host": [
+                "{{base_url}}{{api_prefix}}"
+              ],
+              "path": [
+                "customers",
+                "{{customer_id}}",
+                "process-outcome"
+              ]
+            },
+            "description": "Cap nhat cac so dem icon o cot Process - CSKH va Outcome - Khach hang tren man danh sach."
+          },
+          "response": []
+        },
+        {
+          "name": "Tao khach hang",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Postman Test Customer\",\n  \"phone\": \"0900009999\",\n  \"email\": \"postman.customer@example.test\",\n  \"status\": \"active\",\n  \"frequency\": 2,\n  \"profile\": {\n    \"birthday\": \"1992-02-03\",\n    \"gender\": \"female\",\n    \"occupation\": \"Marketing\",\n    \"company\": \"TGC\",\n    \"area\": \"Quan 1\",\n    \"behavior_group\": \"Foodie\",\n    \"device\": \"iPhone\",\n    \"timePreference\": \"Buoi toi\",\n    \"venueTypes\": [\"vietnamese\"],\n    \"groupSize\": \"3 nguoi\",\n    \"advanceBooking\": \"7 ngay\"\n  },\n  \"preference_tags\": {\n    \"booking_for\": [\"Cong ty\"],\n    \"preferred_vibe\": [\"Chill\"],\n    \"favorite_food\": [\"Steak\"],\n    \"must_have\": [\"VIP room\"],\n    \"pain_point\": [\"Cho lau\"]\n  }\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}{{api_prefix}}/customers",
+              "host": [
+                "{{base_url}}{{api_prefix}}"
+              ],
+              "path": [
+                "customers"
+              ]
+            },
+            "description": "Tao khach hang moi cho man quan ly du lieu."
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 201', function () { pm.response.to.have.status(201); });",
+                  "const json = pm.response.json();",
+                  "if (json.data && json.data.id) {",
+                  "  pm.environment.set('created_customer_id', json.data.id);",
+                  "  pm.environment.set('customer_id', json.data.id);",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Sua khach hang",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Postman Updated Customer\",\n  \"phone\": \"0900009999\",\n  \"email\": \"postman.customer@example.test\",\n  \"status\": \"active\",\n  \"frequency\": 3,\n  \"frequencyAt\": \"2026-06-04 08:45:00\",\n  \"lastOrder\": \"2026-06-04 09:15:00\",\n  \"profile\": {\n    \"birthday\": \"1992-02-03\",\n    \"gender\": \"female\",\n    \"occupation\": \"Sales\",\n    \"company\": \"TGC\",\n    \"area\": \"Quan 1\",\n    \"behavior_group\": \"Foodie\",\n    \"device\": \"iPhone\",\n    \"timePreference\": \"Buoi trua\",\n    \"venueTypes\": [\"fine_dining\", \"japanese\"],\n    \"groupSize\": \"4 nguoi\",\n    \"advanceBooking\": \"5 ngay\"\n  },\n  \"preference_tags\": {\n    \"booking_for\": [\"Cong ty\"],\n    \"preferred_vibe\": [\"Yen tinh\"],\n    \"favorite_food\": [\"Sushi\"],\n    \"must_have\": [\"Phong rieng\"],\n    \"pain_point\": [\"Cho lau\"]\n  }\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}{{api_prefix}}/customers/{{created_customer_id}}",
+              "host": [
+                "{{base_url}}{{api_prefix}}"
+              ],
+              "path": [
+                "customers",
+                "{{created_customer_id}}"
+              ]
+            },
+            "description": "Sua khach hang vua tao. Neu chua tao, set bien created_customer_id truoc."
+          },
+          "response": []
+        },
+        {
+          "name": "Xoa khach hang",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}{{api_prefix}}/customers/{{created_customer_id}}",
+              "host": [
+                "{{base_url}}{{api_prefix}}"
+              ],
+              "path": [
+                "customers",
+                "{{created_customer_id}}"
+              ]
+            },
+            "description": "Xoa khach hang vua tao de don du lieu test."
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Man 2 - Modal cau hinh TGC Credit",
+      "item": [
+        {
+          "name": "Lay cau hinh TGC Credit",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}{{api_prefix}}/tgc-credit-config",
+              "host": [
+                "{{base_url}}{{api_prefix}}"
+              ],
+              "path": [
+                "tgc-credit-config"
+              ]
+            },
+            "description": "Mo modal Cau hinh Tier va fill cac input he so/nguong diem."
+          },
+          "response": []
+        },
+        {
+          "name": "Tao cau hinh TGC Credit",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"averageBillWeight\": 0.001,\n  \"orderCountWeight\": 50,\n  \"lifetimeWeight\": 100,\n  \"recencyWeight\": 20,\n  \"silverThreshold\": 500,\n  \"goldThreshold\": 1500,\n  \"platinumThreshold\": 3000,\n  \"diamondThreshold\": 4500\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}{{api_prefix}}/tgc-credit-config",
+              "host": [
+                "{{base_url}}{{api_prefix}}"
+              ],
+              "path": [
+                "tgc-credit-config"
+              ]
+            },
+            "description": "Luu config active moi lan dau hoac tao version config moi."
+          },
+          "response": []
+        },
+        {
+          "name": "Cap nhat cau hinh TGC Credit",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"averageBillWeight\": 0.001,\n  \"orderCountWeight\": 50,\n  \"lifetimeWeight\": 100,\n  \"recencyWeight\": 20,\n  \"silverThreshold\": 500,\n  \"goldThreshold\": 1500,\n  \"platinumThreshold\": 3000,\n  \"diamondThreshold\": 4500\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}{{api_prefix}}/tgc-credit-config",
+              "host": [
+                "{{base_url}}{{api_prefix}}"
+              ],
+              "path": [
+                "tgc-credit-config"
+              ]
+            },
+            "description": "Nut Luu cau hinh trong modal. Backend tao config active moi va tat config cu."
+          },
+          "response": []
+        },
+        {
+          "name": "Tinh lai TGC Credit",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}{{api_prefix}}/tgc-credit-config/recalculate",
+              "host": [
+                "{{base_url}}{{api_prefix}}"
+              ],
+              "path": [
+                "tgc-credit-config",
+                "recalculate"
+              ]
+            },
+            "description": "Endpoint tinh lai diem sau khi luu cau hinh. Hien tra updated."
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Man 3 - Drawer ho so khach hang",
+      "item": [
+        {
+          "name": "Lay ho so khach hang",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}{{api_prefix}}/customers/{{customer_id}}",
+              "host": [
+                "{{base_url}}{{api_prefix}}"
+              ],
+              "path": [
+                "customers",
+                "{{customer_id}}"
+              ]
+            },
+            "description": "Nut Xem tren bang. Tra thong tin co ban, suc chi tieu, phan tich, recentBookings, timeline, insightEntries."
+          },
+          "response": []
+        },
+        {
+          "name": "Lay danh sach insight cua khach hang",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}{{api_prefix}}/customers/{{customer_id}}/insights",
+              "host": [
+                "{{base_url}}{{api_prefix}}"
+              ],
+              "path": [
+                "customers",
+                "{{customer_id}}",
+                "insights"
+              ]
+            },
+            "description": "Reload rieng khoi Ho so hieu khach hang neu khong muon reload toan drawer."
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 200', function () { pm.response.to.have.status(200); });",
+                  "const json = pm.response.json();",
+                  "if (json.data && json.data.length) { pm.environment.set('insight_id', json.data[0].id); }"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Man 4 - Modal them ghi nhan moi",
+      "item": [
+        {
+          "name": "Lay nguon thong tin insight",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}{{api_prefix}}/insight-sources",
+              "host": [
+                "{{base_url}}{{api_prefix}}"
+              ],
+              "path": [
+                "insight-sources"
+              ]
+            },
+            "description": "Fill select Ban tong hop duoc tu trong modal them ghi nhan."
+          },
+          "response": []
+        },
+        {
+          "name": "Tao ghi nhan insight",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"source\": \"experience_feedback\",\n  \"relationshipStage\": 5,\n  \"tags\": {\n    \"personality\": [\"than thien\", \"quyet doan\"],\n    \"interests\": [\"cafe\", \"du lich\"],\n    \"delighters\": [\"phuc vu nhanh\"],\n    \"concerns\": [\"cho lau\"],\n    \"remember\": [\"luon dat VIP room\"]\n  }\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}{{api_prefix}}/customers/{{customer_id}}/insights",
+              "host": [
+                "{{base_url}}{{api_prefix}}"
+              ],
+              "path": [
+                "customers",
+                "{{customer_id}}",
+                "insights"
+              ]
+            },
+            "description": "Nut Luu ghi nhan trong modal. Tao insight, tags, timeline, update aggregate process/metric."
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 201', function () { pm.response.to.have.status(201); });",
+                  "const json = pm.response.json();",
+                  "if (json.data && json.data.id) {",
+                  "  pm.environment.set('created_insight_id', json.data.id);",
+                  "  pm.environment.set('insight_id', json.data.id);",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Sua ghi nhan insight",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"source\": \"periodic_checkin\",\n  \"relationshipStage\": 6,\n  \"tags\": {\n    \"personality\": [\"diem tinh\"],\n    \"interests\": [\"wine\"],\n    \"delighters\": [\"nhan vien nho so thich\"],\n    \"concerns\": [\"khong thich on\"],\n    \"remember\": [\"ban gan cua so\"]\n  }\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}{{api_prefix}}/insights/{{created_insight_id}}",
+              "host": [
+                "{{base_url}}{{api_prefix}}"
+              ],
+              "path": [
+                "insights",
+                "{{created_insight_id}}"
+              ]
+            },
+            "description": "Sua source, level quan he va tags cua insight."
+          },
+          "response": []
+        },
+        {
+          "name": "Xoa ghi nhan insight",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}{{api_prefix}}/insights/{{created_insight_id}}",
+              "host": [
+                "{{base_url}}{{api_prefix}}"
+              ],
+              "path": [
+                "insights",
+                "{{created_insight_id}}"
+              ]
+            },
+            "description": "Xoa insight vua tao va cac tags/timeline lien quan."
+          },
+          "response": []
+        }
+      ]
+    }
+  ]
+}
